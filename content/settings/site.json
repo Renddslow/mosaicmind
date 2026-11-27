@@ -1,0 +1,26 @@
+{
+  "logo": "/images/logo.webp",
+  "logoAlt": "Mosaic Mind Counseling",
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/about" },
+    { "label": "Services", "href": "/service" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "footerLinks": [
+    { "label": "HOME", "href": "/" },
+    { "label": "ABOUT US", "href": "/about" },
+    { "label": "SERVICES", "href": "/service" },
+    { "label": "CONTACT US", "href": "/contact" }
+  ],
+  "contact": {
+    "phone": "(208)-505-4981",
+    "phoneHref": "tel:+12085054981",
+    "email": "contact@mosaicmind.co"
+  },
+  "legal": {
+    "copyright": "© 2026. Mosaic Mind Counseling. All Rights Reserved.",
+    "privacyLabel": "Privacy Policy.",
+    "privacyHref": "/privacy-policy"
+  }
+}
