@@ -1,0 +1,7 @@
+---
+title: About Mosaic
+---
+
+A mosaic is a work of art created from many individual pieces -- small misshapen fragments of glass, stone, or tile that on their own may seem out of place or disconnected. Many of the clients I work with have had parts of themselves under scrutiny and speculation. In reality, these pieces are always working together - forming a meaningful work of art that tells the whole story. Each one plays an important role in the larger picture.
+The name Mosaic Mind Counseling reflects how I understand the human experience. Each person carries many pieces of themselves that shape who they are, including memories, emotions, identities, relationships, and the ways they have learned to survive and grow.
+For many people navigating trauma, dissociation, identity exploration, or intense emotional experiences, these pieces can sometimes feel scattered, conflicting, or difficult to understand or convey to your loved ones. Therapy offers a space to gently explore these parts with compassion and curiosity. Just like a mosaic, the goal isn't to erase or scrutinize the pieces, but to understand how they come together to create a fuller picture of who you are and support healing, connection, and self-understanding.
