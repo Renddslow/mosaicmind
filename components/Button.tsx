@@ -9,7 +9,7 @@ export function Button({
 }: {
   href: string
   label: string
-  variant?: 'dark' | 'light'
+  variant?: 'dark' | 'light' | 'ink' | 'boxy'
   /** Stretch to the column width, as the two band buttons do. */
   full?: boolean
   /** The hero button is tracked tighter and set lighter than the others. */

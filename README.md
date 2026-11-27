@@ -22,32 +22,38 @@ the JSON files in `content/` directly, and saving in the editor edits those file
 ## Layout
 
 ```
-app/                 route + the client wrapper that feeds Tina's live editing
-components/          Section/Row/Col primitives, Button, and one per band
-content/pages/       home.json      - the home page's copy and images
-content/settings/    site.json      - logo, nav, footer links, contact details
+app/                 one folder per route; each pairs a server page.tsx that
+                     fetches content with a client component for live editing
+components/          Section/Row/Col primitives, Button, Card, Faq, page bands
+content/pages/       home.json  about.json  service.json  contact.json
+content/settings/    site.json  - logo, nav, footer, contact, therapist bio
 lib/content.ts       the shapes the components render against
 public/main.css      the entire design; no CSS-in-JS, no framework
+public/service/      static redirect to /services, for old inbound links
 tina/config.ts       the editing schema
 ```
-
-`content/about.md` is copy for an About page that doesn't exist yet. It is not
-part of any collection, so Tina ignores it.
 
 ## Content model
 
 The layout is fixed and the schema mirrors it: the editor changes words and
-images, and cannot rearrange or remove sections. Two collections:
+images, and cannot rearrange or remove sections. Five collections, each a
+single document:
 
-- **Site Settings** (`content/settings/site.json`) — logo, header nav, footer
-  links, phone, email, copyright line. Shared by every page.
-- **Pages** (`content/pages/home.json`) — three bands: `hero`, `therapist`,
-  `approach`. Each has a heading, body, image and a button.
+- **Site Settings** (`content/settings/site.json`) - logo, header nav, footer
+  links, phone, email, copyright, and the therapist bio. The bio lives here
+  rather than on a page because Home and About both show it; write it once.
+- **Home**, **About**, **Services**, **Contact** (`content/pages/*.json`) - the
+  bands belonging to each page.
 
-Adding a page means adding a JSON file under `content/pages/` and a route under
-`app/`. The schema already supports it; `allowedActions` is what blocks creating
-pages from inside the editor, since a new JSON file without a matching route
-would render nowhere.
+Adding a page means adding a JSON file, a collection in `tina/config.ts`, and a
+route under `app/`. `allowedActions` blocks creating pages from inside the
+editor, since a new JSON file without a matching route would render nowhere.
+
+A note on rich text: in a JSON collection Tina stores a `rich-text` field as a
+**markdown string**, not as an AST. The About banner body is the only such
+field. Hand-writing an AST there yields an `invalid_markdown` node that crashes
+the render, and Tina caches the parse in `tina/__generated__` - delete it after
+changing the shape of a rich-text value.
 
 ## Production editing
 
@@ -77,14 +83,19 @@ these deliberate exceptions:
 - **The email address is real.** The original obfuscated it through Cloudflare,
   so it showed as `[email protected]` without JavaScript.
 - **Footer "HOME" points at `/`,** not `/home` as the original did.
+- **Services lives at `/services`,** not the original's singular `/service`.
+  `public/service/index.html` redirects the old URL so inbound links survive.
+- **The FAQ and the mobile menu are React state,** not the builder's scripts.
+- **The Services cards share one photo** between "Dissociation" and "Life
+  Transitions" - that is how the original is, not a porting mistake.
 - **The mobile menu icon is an inline SVG,** not a Font Awesome webfont glyph.
 - **Images are higher resolution** (1600px wide rather than 1200px), so photo
   pixels differ slightly from the original even where the layout matches.
 
 ## How the rebuild was checked
 
-The old site and this build were rendered side by side in headless Chrome and
-compared three ways: section geometry, a list of every text run with its box and
+The **home page** was held to pixel parity. The old site and this build were
+rendered side by side in headless Chrome and compared three ways: section geometry, a list of every text run with its box and
 font, and a masked pixel diff. With the photo areas masked out (same pictures,
 different CDN renditions, so their pixels differ by resampling alone):
 
@@ -98,6 +109,15 @@ Every section's y position and height matches to three decimal places at 1440px
 and 1024px. The mobile residue is the menu icon plus antialiasing from a 0.13px
 offset: below 480px the original served a differently cropped logo, 53.13px tall
 instead of 53.00px, and everything below it inherited the fraction.
+
+**About, Services and Contact were matched by measurement, not by pixel diff.**
+Their spacing, type sizes, colours and card treatments were read off the live
+pages and reproduced, then checked side by side at 1440px and 390px - but they
+were not chased to the sub-pixel the way the home page was. Those three pages
+are also where the original is least consistent with itself: three different
+card dressings, two button radii, a 59px heading on Contact against 48px
+elsewhere. Some of that was normalised onto the shared primitives rather than
+reproduced declaration by declaration.
 
 ## Why the stylesheet looks the way it does
 

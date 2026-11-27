@@ -1,0 +1,31 @@
+{
+  "title": "Contact | Mosaic Mind Counseling",
+  "description": "Book evening and after-hours therapy in Idaho with Camille Fulwood, LPC.",
+  "heading": "LET'S CONNECT",
+  "cards": [
+    {
+      "image": "/images/icons/telehealth.svg",
+      "imageAlt": "",
+      "heading": "Telehealth",
+      "body": "Online therapy for Idaho residents."
+    },
+    {
+      "image": "/images/icons/phone.svg",
+      "imageAlt": "",
+      "heading": "Call or Text",
+      "body": "(208)-505-4981"
+    },
+    {
+      "image": "/images/icons/email.svg",
+      "imageAlt": "",
+      "heading": "Send Email",
+      "body": "contact@mosaicmind.co"
+    }
+  ],
+  "cta": {
+    "heading": "Book Evening and After-Hours Therapy in Idaho",
+    "body": "Ready to begin your journey with Mosaic? Contact Camille and we will reach out to schedule your free consultation!",
+    "ctaLabel": "Book a Free Consultation",
+    "ctaHref": "https://app.upheal.io/self-scheduling/3f9cd3e0-9e02-4fda-b039-2b81feca3ac1/01a1a3d2-26db-797b-9d27-86f25108890f"
+  }
+}

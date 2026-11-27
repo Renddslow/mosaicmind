@@ -1,0 +1,88 @@
+{
+  "title": "Services | Mosaic Mind Counseling",
+  "description": "Online therapy in Idaho for complex trauma, DID, and BPD.",
+  "heading": "Services",
+  "cards": [
+    {
+      "image": "/images/trauma.webp",
+      "imageAlt": "",
+      "heading": "Trauma",
+      "body": "Support for healing from past experiences and building safety, understanding, and resilience in the present."
+    },
+    {
+      "image": "/images/lgbtq.webp",
+      "imageAlt": "",
+      "heading": "LGBTQ+",
+      "body": "A welcoming space for LGBTQ+ individuals to explore identity, relationships, sexuality, and life experiences with affirmation and respect."
+    },
+    {
+      "image": "/images/dissociation.webp",
+      "imageAlt": "",
+      "heading": "Dissociation",
+      "body": "Understand experiences of disconnection and build greater grounding, stability, and internal connection."
+    },
+    {
+      "image": "/images/dissociation.webp",
+      "imageAlt": "",
+      "heading": "Life Transitions",
+      "body": "Guidance and support through major life changes, helping you navigate uncertainty with clarity and resilience."
+    },
+    {
+      "image": "/images/identity.webp",
+      "imageAlt": "",
+      "heading": "Identity Exploration",
+      "body": "A compassionate space to explore questions about who you are, what you value, and where you want to grow."
+    },
+    {
+      "image": "/images/emotional-regulation.webp",
+      "imageAlt": "",
+      "heading": "Emotional Regulation",
+      "body": "Learn practical skills to understand intense emotions and respond to life's challenges with greater balance and flexibility."
+    }
+  ],
+  "cta": {
+    "heading": "Online Therapy in Idaho for Complex Trauma, DID, and BPD.",
+    "pattern": "/images/cta-pattern.svg",
+    "ctaLabel": "Book A Free Consultation",
+    "ctaHref": "https://app.upheal.io/self-scheduling/3f9cd3e0-9e02-4fda-b039-2b81feca3ac1/01a1a3d2-26db-797b-9d27-86f25108890f"
+  },
+  "faq": {
+    "eyebrow": "Still not sure?",
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "question": "How do I know if therapy is right for me?",
+        "answer": [
+          "You don't have to be in crisis for therapy to be helpful. Many people seek therapy when they feel stuck, overwhelmed, or want support navigating life changes. Therapy can also be a space for self-exploration, healing, and personal growth. If something in your life feels difficult to carry alone, therapy may be a helpful place to start."
+        ]
+      },
+      {
+        "question": "How much does therapy cost?",
+        "answer": [
+          "My standard fee is $120 per 50-minute session. I believe therapy should be accessible, and I may offer adjusted rates depending on individual circumstances and availability.",
+          "At this time, I do not accept insurance. However, if you have out-of-network benefits, I can provide documentation (often called a superbill) that you may submit to your insurance provider for possible reimbursement.",
+          "If you have questions about the fees or payment options, please feel free to reach out."
+        ]
+      },
+      {
+        "question": "What concerns can therapy help me with?",
+        "answer": [
+          "Therapy can support a wide range of emotional, relational, and life challenges. Some of the concerns I commonly work with include anxiety, depression, trauma, dissociation, identity exploration, relationship challenges, behavioral change, and stress. I also support people navigating minority stress, questions around sexuality or identity, religious trauma, and the impact of systems or environments that can make it difficult to feel safe, seen, or supported."
+        ]
+      },
+      {
+        "question": "How do I get started with therapy?",
+        "answer": [
+          "You can reach out through the contact form, email, or phone. I typically respond within 1-2 business days. From there we can schedule an initial consultation to talk about what's bringing you to therapy and determine whether we're a good fit."
+        ]
+      },
+      {
+        "question": "What should I expect during my first visit?",
+        "answer": [
+          "Your first session is a chance for us to get to know each other and talk about what brings you to therapy. We'll discuss your current concerns, your goals, and any background that feels relevant and safe to share.",
+          "There's no pressure or expectations and you are welcome to share at your own pace. We'll also review confidentiality and answer any questions or concerns you may have about the therapy process."
+        ]
+      }
+    ]
+  }
+}

@@ -20,6 +20,8 @@
   --teal-dark:   #1E3B3D;  /* label on beige button, footer links    */
   --teal-accent: #00766B;  /* nav hover                             */
   --ink:         #303037;  /* body copy                             */
+  --mint:        #EBF4F3;  /* service cards, contact CTA band       */
+  --bark:        #68513F;  /* hairline on the inner-page buttons    */
   --white:       #ffffff;
   --rule:        #000000;  /* footer top rule                       */
 
@@ -560,7 +562,348 @@ a { text-decoration: none; }
 }
 
 /* --------------------------------------------------------------------------
-   10. Mobile gutters
+   11. Inner pages - shared pieces
+   -------------------------------------------------------------------------- */
+
+.page-section { padding: 80px var(--gutter); }
+
+.page-heading {
+  font-family: var(--headline);
+  font-weight: 700;
+  color: var(--teal-ink);
+  text-align: center;
+}
+
+/* Cards. Three dressings of the same box: outlined (About), filled (Services),
+   plain (Contact). The row they sit in is a normal .row, so they stack below
+   768px like every other column. */
+.card { margin-right: 20px; }
+.card:last-child { margin-right: 0; }
+
+.card__media { margin-bottom: 30px; text-align: center; }
+.card__media img { border-radius: 5px; }
+
+.card__heading {
+  font-family: var(--headline);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--teal-ink);
+  text-align: center;
+}
+
+.card__body {
+  margin-top: 20px;
+  padding: 0 20px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20.8px;
+  letter-spacing: 1px;
+  color: var(--teal-ink);
+  text-align: center;
+}
+
+.card--outlined {
+  padding: 40px 20px;
+  background-color: var(--white);
+  border: 2px solid var(--teal-deep);
+  border-radius: 75px;
+}
+
+.card--filled {
+  padding: 0 0 40px;
+  background-color: var(--mint);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.card--filled .card__media img { width: 100%; border-radius: 5px; }
+
+.card--plain {
+  padding: 35px 30px;
+  border-radius: 4px;
+}
+
+.card--plain .card__media { margin-bottom: 15px; }
+.card--plain .card__media img { border-radius: 0; }
+.card--plain .card__heading { font-size: 28px; line-height: 28px; color: var(--rule); }
+
+.card--plain .card__body {
+  margin-top: 10px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 23.4px;
+  letter-spacing: normal;
+  color: var(--rule);
+}
+
+/* The two inner-page buttons sit on light bands and carry a hairline. */
+.btn--ink {
+  background-color: var(--teal-ink);
+  color: var(--white);
+  border-color: var(--bark);
+  letter-spacing: 1px;
+}
+
+.btn--boxy {
+  padding: 16px 32px;
+  border-radius: 5px;
+  border-color: var(--bark);
+  background-color: var(--teal-deep);
+  color: var(--white);
+  letter-spacing: normal;
+}
+
+.btn--boxy .btn__label { font-weight: 400; }
+
+@media (max-width: 767px) {
+  .page-section { padding: 40px var(--gutter); }
+  .card { margin-right: 0; margin-bottom: 20px; }
+  .card:last-child { margin-bottom: 0; }
+  .card--plain { padding: 20px 25px; }
+}
+
+/* --------------------------------------------------------------------------
+   12. About
+   -------------------------------------------------------------------------- */
+
+.banner {
+  position: relative;
+  overflow: hidden;
+  padding: 80px var(--gutter);
+  background-color: var(--rule);
+}
+
+.banner__image {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.banner__col { margin-top: 10px; }
+
+.banner__heading {
+  margin-bottom: 20px;
+  font-family: var(--headline);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 52.8px;
+  color: var(--cream);
+  text-align: center;
+}
+
+.banner__body {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 26px;
+  color: var(--cream);
+  text-align: center;
+}
+
+.banner__body p + p { margin-top: 26px; }
+
+.about-approach { background-color: var(--cream); }
+
+.approach-intro { margin-bottom: 40px; }
+
+.approach-intro__eyebrow {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 23.4px;
+  color: var(--ink);
+  text-align: center;
+}
+
+.approach-intro__heading {
+  font-size: 48px;
+  line-height: 52.8px;
+  color: var(--teal-deep);
+}
+
+.about-cards { margin-bottom: 40px; }
+
+.about-cta {
+  width: 47%;
+  margin: 0 auto;
+  padding: 15px 0;
+}
+
+.about-cta .btn { margin-top: 30px; }
+
+@media (max-width: 767px) {
+  .banner           { padding: 40px var(--gutter) 20px; }
+  .banner__heading  { font-size: 32px; line-height: 35.2px; }
+  .about-cta        { width: 100%; padding: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   13. Services
+   -------------------------------------------------------------------------- */
+
+.services { background-color: var(--cream); }
+
+.services__heading {
+  margin-bottom: 40px;
+  font-size: 25px;
+  line-height: 30px;
+}
+
+.services__row { margin-bottom: 40px; }
+.services__row:last-child { margin-bottom: 0; }
+
+.services-cta {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 0 80px;
+  background-color: var(--rule);
+}
+
+.services-cta__pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.services-cta__card {
+  margin-top: 5px;
+  padding: 80px 40px;
+  background-color: var(--cream);
+  border-radius: 25px;
+}
+
+.services-cta__heading {
+  font-family: var(--headline);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 62.4px;
+  color: var(--teal-deep);
+  text-align: left;
+}
+
+.services-cta__card .btn { margin-top: 30px; }
+
+.faq-section { background-color: var(--teal-deep); }
+
+.faq__eyebrow {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--cream);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.faq__heading {
+  padding: 10px 0 20px;
+  font-size: 48px;
+  line-height: 57.6px;
+  letter-spacing: -1px;
+  color: var(--cream);
+}
+
+.faq__list { align-self: center; width: 100%; max-width: 954px; }
+
+.faq__item {
+  margin-bottom: 10px;
+  border: 1px solid #565A7C;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  padding: 15px;
+  border: none;
+  background-color: var(--mint);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 30px;
+  color: var(--rule);
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq__chevron { flex: none; transition: transform 0.2s ease; }
+.faq__item[data-open='true'] .faq__chevron { transform: rotate(180deg); }
+
+.faq__answer {
+  padding: 15px;
+  background-color: var(--white);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--rule);
+}
+
+.faq__answer p + p { margin-top: 16px; }
+
+@media (max-width: 767px) {
+  .services-cta         { padding: 40px var(--gutter); }
+  .services-cta__card   { padding: 60px 20px; }
+  .services-cta__heading { font-size: 32px; line-height: 35.2px; text-align: center; }
+  .faq__heading         { font-size: 36px; line-height: 43.2px; }
+}
+
+/* --------------------------------------------------------------------------
+   14. Contact
+   -------------------------------------------------------------------------- */
+
+.contact { background-color: var(--beige); }
+
+.contact__heading {
+  margin-bottom: 40px;
+  font-size: 28px;
+  line-height: 28px;
+  color: var(--teal-deep);
+}
+
+.contact-cta { background-color: var(--mint); }
+.contact-cta__row { margin-top: 20px; }
+.contact-cta__copy { width: 50%; margin-left: 20px; }
+.contact-cta__action { width: 50%; }
+.contact-cta__action > .col__inner { justify-content: center; align-items: center; }
+
+.contact-cta__heading {
+  padding-right: 10px;
+  font-family: var(--headline);
+  font-size: 59px;
+  font-weight: 600;
+  line-height: 70.8px;
+  color: var(--teal-deep);
+  text-align: center;
+}
+
+.contact-cta__body {
+  margin-top: 20px;
+  padding-right: 10px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 27px;
+  letter-spacing: 1px;
+  color: var(--teal-deep);
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .contact-cta__copy,
+  .contact-cta__action { width: 100%; margin-left: 0; }
+  .contact-cta__heading { font-size: 36px; line-height: 39.6px; }
+  .contact-cta__body    { font-size: 16px; line-height: 24px; }
+}
+
+/* --------------------------------------------------------------------------
+   15. Mobile gutters
    Below 768px the section's 5% padding is the only side gutter - rows and
    columns go full bleed inside it. Last in the file so it wins the ties it
    shares specificity with.

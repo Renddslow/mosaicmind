@@ -1,8 +1,8 @@
 import { Button } from './Button'
 import { Col, Row, Section } from './Layout'
-import type { HomeContent } from '@/lib/content'
+import type { Therapist } from '@/lib/content'
 
-export function TherapistBand({ therapist }: { therapist: HomeContent['therapist'] }) {
+export function TherapistBand({ therapist }: { therapist: Therapist }) {
   return (
     <Section className="therapist">
       <Row className="therapist__row">

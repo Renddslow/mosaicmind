@@ -18,7 +18,7 @@ export default function HomePage({
   page,
   settings,
 }: {
-  page: TinaResult<{ page: unknown }>
+  page: TinaResult<{ home: unknown }>
   settings: TinaResult<{ settings: unknown }>
 }) {
   const livePage = useTina({ query: page.query, variables: page.variables, data: page.data })
@@ -28,14 +28,14 @@ export default function HomePage({
     data: settings.data,
   })
 
-  const home = livePage.data.page as HomeContent
+  const home = livePage.data.home as HomeContent
   const site = liveSettings.data.settings as SiteSettings
 
   return (
     <>
       <SiteHeader settings={site} />
       <Hero hero={home.hero} />
-      <TherapistBand therapist={home.therapist} />
+      <TherapistBand therapist={site.therapist} />
       <ApproachBand approach={home.approach} />
       <SiteFooter settings={site} />
     </>
